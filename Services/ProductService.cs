@@ -55,7 +55,7 @@ namespace ProductDemoAPI.Services
             }
         }
 
-        public async Task AddProduct(Product product)
+        public async Task<Product> AddProduct(Product product)
         {
             try
             {
@@ -74,6 +74,7 @@ namespace ProductDemoAPI.Services
                 string jsonString = JsonSerializer.Serialize(products, new JsonSerializerOptions { WriteIndented = true });
 
                 File.WriteAllText(filePath, jsonString);
+                return product;
             }
             catch (Exception ex)
             {
@@ -113,7 +114,7 @@ namespace ProductDemoAPI.Services
             }
         }
 
-        public async Task<Product> RemoveProduct(int id)
+        public async Task<bool> RemoveProduct(int id)
         {
             try
             {
@@ -129,10 +130,10 @@ namespace ProductDemoAPI.Services
                 }
                 else
                 {
-                    return null;
+                    return false;
                 }
 
-                return product;
+                return true;
             }
             catch (Exception ex)
             {

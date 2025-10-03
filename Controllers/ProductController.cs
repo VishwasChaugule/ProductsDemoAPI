@@ -24,7 +24,7 @@ namespace ProductDemoAPI.Controllers
 
         // GET api/products/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Product>> Get(int id)
+        public async Task<ActionResult<Product>> GetById(int id)
         {
             var product = await _productService.GetProductById(id);
             if (product == null)
@@ -34,15 +34,22 @@ namespace ProductDemoAPI.Controllers
 
         // POST api/products
         [HttpPost]
-        public void Post([FromBody]Product product)
+        public async Task<ActionResult<Product>> Post([FromBody]Product product)
         {
-            _productService.AddProduct(product);
+            if (!ModelState.IsValid)
+                return BadRequest("Invalid Data");
+
+            var createdProduct = await _productService.AddProduct(product);
+
+            return CreatedAtAction(nameof(GetById), new { id = createdProduct.Id }, createdProduct);
         }
 
         // PUT api/products/5
         [HttpPut("{id}")]
         public async Task<ActionResult<Product>> Put(int id, [FromBody]Product updatedProduct)
         {
+            if (id != updatedProduct.Id)
+                return BadRequest("ID mismatch");
             var product = await _productService.UpdateProduct(id, updatedProduct);
             if (product == null)
                 return NotFound();
@@ -58,7 +65,7 @@ namespace ProductDemoAPI.Controllers
             if (product == null)
                 return NotFound();
 
-            return Ok(product);
+            return NoContent();
         }
     }
 }
