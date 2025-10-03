@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "description": "High performance laptop with 16GB RAM and 512GB SSD",
+    "catagory": "Electronics",
+    "price": 85000.5
+  },
+  {
+    "id": 2,
+    "name": "Smartphone",
+    "description": "Latest Android smartphone with AMOLED display",
+    "catagory": "Electronics",
+    "price": 35000
+  },
+  {
+    "id": 3,
+    "name": "Office Chair",
+    "description": "Ergonomic office chair with adjustable height",
+    "catagory": "Furniture",
+    "price": 7500.99
+  },
+  {
+    "id": 4,
+    "name": "Headphones",
+    "description": "Noise cancelling over-ear headphones",
+    "catagory": "Accessories",
+    "price": 4999
+  }
+]
